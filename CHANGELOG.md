@@ -5,7 +5,10 @@ This format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ## Unreleased
 
+## 0.11.0
+
 - Show linked method aliases directly below method headings and include visible aliases in `index.csv`.
+- Strip leading YAML frontmatter from copied Markdown files.
 
 ### 0.10.0
 
