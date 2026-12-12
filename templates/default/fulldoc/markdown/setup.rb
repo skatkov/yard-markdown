@@ -19,7 +19,9 @@ def init
   options.delete(:objects)
   options.delete(:files)
 
-  files.each { |file| options.serializer.serialize(file.filename, File.binread(file.filename)) }
+  files.each do |file|
+    options.serializer.serialize(file.filename, YARD::Markdown.strip_yaml_frontmatter(File.binread(file.filename)))
+  end
 
   objects.each do |object|
     Templates::Engine.with_serializer(object, options.serializer) { serialize(object) }

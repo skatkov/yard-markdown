@@ -25,7 +25,7 @@ class YARD::TestFullDocumentGeneration < Minitest::Test
       RUBY
       File.binwrite(File.join(dir, "README.md"), "# Readme\n\nPreserved exactly.")
       File.binwrite(File.join(dir, "docs", "CHANGELOG.MARKDOWN"), "# Changelog\n")
-      File.binwrite(File.join(dir, "docs", "README.md"), "# Docs readme\n")
+      File.binwrite(File.join(dir, "docs", "README.md"), "---\ntitle: Docs readme\n---\n\n# Docs readme\n")
       File.write(File.join(dir, "notes.txt"), "Not Markdown\n")
 
       command = [
@@ -44,6 +44,7 @@ class YARD::TestFullDocumentGeneration < Minitest::Test
       markdown = File.read(fish_path)
       assert_equal "# Readme\n\nPreserved exactly.", File.binread(File.join(output_dir, "README.md"))
       assert_equal "# Changelog\n", File.binread(File.join(output_dir, "docs", "CHANGELOG.MARKDOWN"))
+      assert_equal "# Docs readme\n", File.binread(File.join(output_dir, "docs", "README.md"))
       assert_includes markdown, "[README](README.md) and [changelog](docs/CHANGELOG.MARKDOWN)"
       assert_includes markdown, "### `paddle(speed)`"
       assert_includes markdown, "Also known as: [`paddle`](#method-i-paddle)"
